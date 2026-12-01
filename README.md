@@ -1,5 +1,7 @@
 # 🎸 RockQuest
 
+[![CI](https://github.com/alvaroberrio23242-eng/rockquest/actions/workflows/ci.yml/badge.svg)](https://github.com/alvaroberrio23242-eng/rockquest/actions/workflows/ci.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Backend-black?logo=flask&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-DB-07405E?logo=sqlite&logoColor=white)
