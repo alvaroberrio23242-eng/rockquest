@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merch Roquero | RutaRockera</title>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{background:#0d0a12;scroll-behavior:smooth}
+  body{margin:0;color:#fff;font-family:'Oswald',Impact,sans-serif;text-shadow:0 1px 4px #000}
+  a{color:inherit;text-decoration:none}
+  #video-fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .velo{position:fixed;inset:0;background:rgba(8,4,14,.6);z-index:-1}
+  nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:12px 20px;background:rgba(0,0,0,.8);border-bottom:2px solid #d400c8;font-size:19px}
+  .boton{padding:6px 14px;border:2px solid #19d3e6;border-radius:6px;font-size:15px}
+  .unirse{margin-left:auto;background:#d400c8;border-color:#ff3ddf}
+  h1,h2{font-family:'Metal Mania',Impact,fantasy;font-weight:400;letter-spacing:2px;text-shadow:3px 3px 0 #000,0 0 18px #d400c8}
+  header{text-align:center;padding:40px 16px}
+  h1{margin:0;font-size:clamp(46px,9vw,92px);color:#19d3e6}
+  main{max-width:1200px;margin:auto;padding:0 16px 60px}
+  .zonas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+  .zona{scroll-margin-top:80px;border:2px solid #ff3ddf;background:rgba(212,0,200,.22);border-radius:12px}
+  .zona.c{border-color:#19d3e6;background:rgba(25,211,230,.16)}
+  .zona h2{margin:0}
+  .abrir{width:100%;padding:56px 12px;background:none;border:0;color:inherit;font:inherit;text-shadow:inherit;letter-spacing:inherit;font-size:48px;cursor:pointer}
+  .cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:0 12px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s,padding .3s,visibility .5s}
+  .abierta .cont{max-height:1600px;visibility:visible;padding:0 12px 14px}
+  .ficha{background:rgba(18,10,28,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:10px;color:#fff;font:inherit;font-size:17px;padding:8px;cursor:pointer}
+  .ficha:hover,.ficha:focus-visible{border-color:#19d3e6;box-shadow:0 0 20px rgba(25,211,230,.6)}
+  svg{display:block;width:100%;aspect-ratio:1}
+  .extra{margin-top:40px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:rgba(18,10,28,.55);scroll-margin-top:80px}
+  dialog{width:min(440px,92vw);max-height:92vh;background:#140d1f;color:#fff;border:2px solid #d400c8;border-radius:14px;text-align:center}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #vista{max-width:300px;margin:auto;padding:12px;border:2px dashed #19d3e6;border-radius:12px}
+  @media (prefers-reduced-motion:reduce){ #video-fondo{display:none} .cont{transition:none} }
+</style>
+</head>
+<body>
+<video id="video-fondo" autoplay muted loop playsinline aria-hidden="true" poster="{{ url_for('static', filename='images/rock-poster.jpg') }}">
+  <source src="{{ url_for('static', filename='videos/rockquest-bg.mp4') }}" type="video/mp4">
+</video>
+<div class="velo"></div>
+<nav>
+  <a href="/">Volver al sitio</a>
+  <a href="#damas">Damas</a>
+  <a href="#caballeros">Caballeros</a>
+  <a href="#instrumentos">Instrumentos</a>
+  <a href="#eventos">Eventos</a>
+  {% if not usuario_actual %}<a class="boton unirse" href="/registro">Unirse o registrarse</a>{% endif %}
+  <a class="boton" href="https://wa.me/573165192825?text=Hola%2C%20quiero%20saber%20del%20merch%20RutaRockera" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<header><h1>Merch Roquero</h1><p>Lleva el rock puesto.</p></header>
+<main>
+{% set prendas = [
+  ('Camisa', 'M32 14 L50 24 L68 14 L92 30 L82 48 L72 43 V90 H28 V43 L18 48 L8 30 Z', 56),
+  ('Buzo', 'M36 14 Q50 2 64 14 L84 24 L95 76 L80 79 L72 49 V92 H28 V49 L20 79 L5 76 L16 24 Z', 58),
+  ('Gorro', 'M18 70 Q18 22 50 20 Q82 22 82 70 V86 H18 Z', 56),
+  ('Camiseta sin mangas', 'M32 8 H42 Q50 30 58 8 H68 Q67 34 76 42 V92 H24 V42 Q33 34 32 8 Z', 58),
+  ('Medias', 'M30 8 H62 V60 Q64 70 80 76 Q92 92 70 94 Q40 92 32 76 Q28 68 30 56 Z', 38)
+] %}
+<div class="zonas">
+{% for id, titulo, clase, color in [('damas','Damas','d','#3a0a44'), ('caballeros','Caballeros','c','#062a35')] %}
+  <section class="zona {{ clase }}" id="{{ id }}">
+    <h2><button type="button" class="abrir" aria-expanded="false">{{ titulo }}</button></h2>
+    <div class="cont">
+    {% for nombre, forma, y in prendas %}
+      <button type="button" class="ficha" data-nombre="{{ nombre }} - {{ titulo }}">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="{{ forma }}" fill="{{ color }}" stroke="#fff" stroke-width="1.5"/>
+          <path d="M54 {{ y - 22 }} L42 {{ y - 6 }} H49 L44 {{ y + 6 }} L60 {{ y - 11 }} H52 Z" fill="#19d3e6"/>
+          <text x="50" y="{{ y + 16 }}" text-anchor="middle" font-family="Metal Mania, Impact" font-size="8" fill="#ff3ddf">RutaRockera</text>
+        </svg>
+        {{ nombre }}
+      </button>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
+<section class="extra" id="instrumentos"><h2>Instrumentos</h2><p>Muy pronto</p></section>
+<section class="extra" id="eventos"><h2>Eventos</h2><p>Muy pronto</p></section>
+</main>
+<dialog id="detalle" aria-labelledby="titulo">
+  <h2 id="titulo"></h2>
+  <div id="vista"></div>
+  <p>Así se vería la entrega: prenda estampada, en bolsa con etiqueta RutaRockera.</p>
+  <p>Diseño de muestra. Tallas y precio por confirmar.</p>
+  <form method="dialog"><button class="boton" style="background:none;color:#fff;cursor:pointer">Cerrar</button></form>
+</dialog>
+<script>
+const conMouse = matchMedia('(hover: hover)').matches;
+const poner = (zona, abierta) => {
+  zona.classList.toggle('abierta', abierta);
+  zona.querySelector('.abrir').setAttribute('aria-expanded', abierta);
+};
+document.querySelectorAll('.zona').forEach(zona => {
+  zona.addEventListener('mouseenter', () => { if (conMouse) poner(zona, true); });
+  zona.addEventListener('mouseleave', () => { if (conMouse && !detalle.open) poner(zona, false); });
+  zona.querySelector('.abrir').addEventListener('click', e => {
+    poner(zona, conMouse && e.detail ? true : !zona.classList.contains('abierta'));
+  });
+});
+document.querySelectorAll('nav a[href="#damas"], nav a[href="#caballeros"]').forEach(a =>
+  a.addEventListener('click', () => poner(document.querySelector(a.getAttribute('href')), true)));
+document.querySelectorAll('.ficha').forEach(ficha => ficha.addEventListener('click', () => {
+  titulo.textContent = ficha.dataset.nombre;
+  vista.replaceChildren(ficha.querySelector('svg').cloneNode(true));
+  detalle.showModal();
+}));
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ PREGUNTAS = [
         "correcta": 1,
     },
     {
-        "pregunta": "¿Qué banda es la referente del rock progresivo en RockQuest?",
+        "pregunta": "¿Qué banda es la referente del rock progresivo en RutaRockera?",
         "opciones": ["Led Zeppelin", "Pink Floyd", "Queen"],
         "correcta": 1,
     },

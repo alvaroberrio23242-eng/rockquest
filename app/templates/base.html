@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}RockQuest{% endblock %}</title>
+    <title>{% block title %}RutaRockera{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/hover.css') }}">
@@ -20,7 +20,7 @@
     <div class="video-overlay"></div>
 
     <nav class="navbar" aria-label="Principal">
-        <a class="navbar-logo" href="{{ url_for('main.index') }}#inicio">ROCK<span>QUEST</span></a>
+        <a class="navbar-logo" href="{{ url_for('main.index') }}#inicio">RUTA<span>ROCKERA</span></a>
         <button class="nav-toggle" type="button" aria-label="Abrir men&uacute;" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
         <ul class="navbar-links" id="nav-menu">
             <li class="nav-group">
@@ -43,6 +43,15 @@
             </li>
             <li><a class="nav-link" href="{{ url_for('main.index') }}#trivia">Trivia</a></li>
             <li><a class="nav-link nav-cta" href="{{ url_for('main.index') }}#ruta-rockera">Ruta Rockera</a></li>
+            <li><a class="nav-link" href="{{ url_for('cuenta.merch') }}">Merch</a></li>
+            {% if visitas %}<li class="nav-visitas">&#128065; {{ visitas }} visitas</li>{% endif %}
+            {% if usuario_actual %}
+            <li class="nav-hola">Hola, {{ usuario_actual.usuario }}</li>
+            <li><form method="post" action="{{ url_for('cuenta.salir') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="nav-group-btn" type="submit">Salir</button></form></li>
+            {% else %}
+            <li><a class="nav-link" href="{{ url_for('cuenta.entrar') }}">Iniciar sesi&oacute;n</a></li>
+            <li><a class="nav-link nav-registro" href="{{ url_for('cuenta.registro') }}">Registrarse / Unirse</a></li>
+            {% endif %}
         </ul>
     </nav>
     <main>
@@ -51,13 +60,13 @@
     <footer class="site-footer" id="contacto">
     <div class="sf-inner">
         <div class="sf-brand">
-            <span class="sf-logo">ROCK<span>QUEST</span></span>
+            <span class="sf-logo">RUTA<span>ROCKERA</span></span>
             <p>Aqu&iacute; el Rock importa, mi pana</p>
         </div>
         <div class="sf-contact">
             <p class="sf-title">Contacto</p>
             <ul class="sf-links">
-                <li><a class="sf-btn sf-wa" href="https://wa.me/573165192825?text=Hola%2C%20vi%20RockQuest" target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><small>+57 316 519 2825</small></a></li>
+                <li><a class="sf-btn sf-wa" href="https://wa.me/573165192825?text=Hola%2C%20vi%20RutaRockera" target="_blank" rel="noopener noreferrer"><b>WhatsApp</b><small>+57 316 519 2825</small></a></li>
                 <li><a class="sf-btn sf-ig" href="https://instagram.com/barramovilpzo" target="_blank" rel="noopener noreferrer"><b>Instagram</b><small>@barramovilpzo</small></a></li>
                 
                 <li><a class="sf-btn sf-pf" href="https://portfolio-hub-90zb.onrender.com/" target="_blank" rel="noopener noreferrer"><b>Portafolio</b><small>Mis proyectos</small></a></li>
@@ -65,7 +74,7 @@
             </ul>
         </div>
     </div>
-    <p class="sf-legal">&copy; 2026 RockQuest &middot; Hecho en Medell&iacute;n</p>
+    <p class="sf-legal">&copy; 2026 RutaRockera &middot; Hecho en Medell&iacute;n</p>
 </footer>
     <script src="{{ url_for('static', filename='js/nav.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
