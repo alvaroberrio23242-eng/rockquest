@@ -19,7 +19,7 @@
             {% set bandas_sub = bandas_por_subgenero.get(sub.slug, []) %}
             {% if bandas_sub %}
             <p class="subgenero-bandas">
-                💿 En RockQuest: {% for b in bandas_sub %}{{ b.nombre }}{% if not loop.last %}, {% endif %}{% endfor %}
+                💿 En RutaRockera: {% for b in bandas_sub %}{{ b.nombre }}{% if not loop.last %}, {% endif %}{% endfor %}
             </p>
             {% endif %}
         </div>

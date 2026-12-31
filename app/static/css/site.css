@@ -48,3 +48,16 @@ main { position: relative; z-index: 1; }
 .sf-legal{max-width:1100px;margin:1.4rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);color:#b9b9c8;font-size:.8rem;text-align:center}
 @media (max-width:600px){.sf-links li{flex:1 1 100%}.sf-btn{min-width:0}}
 @media (prefers-reduced-motion:reduce){.sf-btn{transition:none}}
+/* CUENTA */
+.navbar-links .nav-visitas { color: #9a9aad; font-size: .85rem; white-space: nowrap; }
+.navbar-links .nav-hola { color: #00eaff; font-weight: 600; white-space: nowrap; }
+.navbar-links .nav-registro { border: 1px solid #00eaff; }
+.navbar-links form { margin: 0; }
+@media (min-width: 901px) { .navbar { flex-wrap: wrap; } .navbar .navbar-links { flex-wrap: wrap; } }
+.cuenta-caja { position: relative; max-width: 440px; margin: 3rem auto; padding: 1.5rem; background: rgba(10,8,18,.92); border: 1px solid rgba(255,0,255,.35); border-radius: 16px; color: #e6e6ee; }
+.cuenta-caja a { color: #00eaff; }
+.cuenta-caja label { display: block; margin: .8rem 0; font-weight: 600; }
+.cuenta-caja input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; margin-top: .3rem; padding: .6rem; border-radius: 8px; border: 1px solid #555; background: #16131f; color: #fff; }
+.cuenta-caja .cuenta-check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; }
+.cuenta-caja button { width: 100%; padding: .7rem; border: 0; border-radius: 999px; background: #ff00ff; color: #fff; font-weight: 700; cursor: pointer; }
+.cuenta-error { color: #ff7b7b; }

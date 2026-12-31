@@ -33,7 +33,7 @@ def client():
 def test_page_returns_200(client, path):
     response = client.get(path)
     assert response.status_code == 200
-    assert b"RockQuest" in response.data
+    assert b"RutaRockera" in response.data
 
 
 def test_unknown_route_is_404(client):

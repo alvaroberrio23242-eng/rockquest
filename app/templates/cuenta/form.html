@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% set es_registro = modo == 'registro' %}
+{% block title %}{{ 'Crea tu cuenta' if es_registro else 'Iniciar sesión' }} - RutaRockera{% endblock %}
+{% block content %}
+<section class="cuenta-caja">
+  <h1>{{ 'Crea tu cuenta' if es_registro else 'Iniciar sesión' }}</h1>
+  {% if error %}<p class="cuenta-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Usuario o apodo
+      <input name="usuario" required minlength="3" maxlength="40" autocomplete="username" value="{{ request.form.get('usuario', '') }}"></label>
+    <label>Clave
+      <input type="password" name="clave" required minlength="8" maxlength="128" autocomplete="{{ 'new-password' if es_registro else 'current-password' }}"></label>
+    {% if es_registro %}
+    <label>WhatsApp
+      <input type="tel" name="whatsapp" required maxlength="20" placeholder="+57 300 000 0000" value="{{ request.form.get('whatsapp', '') }}"></label>
+    <label>Correo (opcional)
+      <input type="email" name="email" maxlength="120" value="{{ request.form.get('email', '') }}"></label>
+    <label class="cuenta-check"><input type="checkbox" name="promos"> Quiero recibir promociones e invitaciones.</label>
+    <label class="cuenta-check"><input type="checkbox" name="datos" required> <span>Autorizo el tratamiento de mis datos. <a href="{{ url_for('cuenta.privacidad') }}" target="_blank">Ver política</a></span></label>
+    {% endif %}
+    <button type="submit">{{ 'Completar registro' if es_registro else 'Entrar' }}</button>
+  </form>
+  <p>{% if es_registro %}¿Ya tienes cuenta? <a href="{{ url_for('cuenta.entrar') }}">Inicia sesión</a>{% else %}¿No tienes cuenta? <a href="{{ url_for('cuenta.registro') }}">Regístrate</a>{% endif %}</p>
+</section>
+{% endblock %}
