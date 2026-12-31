@@ -47,8 +47,8 @@
   <a href="#caballeros">Caballeros</a>
   <a href="#instrumentos">Instrumentos</a>
   <a href="#eventos">Eventos</a>
-  <a class="boton unirse" href="/registro">Unirse o registrarse</a>
-  <a class="boton" href="https://wa.me/573165192825?text=Hola%2C%20quiero%20saber%20del%20merch%20RockQuest" target="_blank" rel="noopener">WhatsApp</a>
+  {% if not usuario_actual %}<a class="boton unirse" href="/registro">Unirse o registrarse</a>{% endif %}
+  <a class="boton" href="https://wa.me/573165192825?text=Hola%2C%20quiero%20saber%20del%20merch%20RutaRockera" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 <header><h1>Merch Roquero</h1><p>Lleva el rock puesto.</p></header>
 <main>
