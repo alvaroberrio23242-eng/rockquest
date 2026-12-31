@@ -10,9 +10,10 @@
     <div class="content-glass" style="max-width: 1100px;">
         {% if grammys %}
         {% for premio in grammys %}
+        {% set foto = imagen_local(premio.ganador, 'grammys') %}
         <div class="banda-card hvr-float-shadow card-con-imagen">
             <div class="card-thumb">
-                <img src="{{ url_for('static', filename=premio.imagen_url) if premio.imagen_url else url_for('static', filename='images/placeholder.svg') }}"
+                <img src="{{ url_for('static', filename=foto or premio.imagen_url) if (foto or premio.imagen_url) else url_for('static', filename='images/placeholder.svg') }}"
                      alt="{{ premio.categoria }} - {{ premio.ganador }}"
                      loading="lazy"
                      onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">

@@ -13,6 +13,7 @@
             <div class="timeline-dot"></div>
             <div class="timeline-item-content content-glass">
                 <span class="timeline-anio">{{ hito.anio }}</span>
+                {% set foto = imagen_local(hito.titulo, 'linea') %}{% if foto %}<img src="{{ url_for('static', filename=foto) }}" alt="{{ hito.titulo }}" loading="lazy" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px">{% endif %}
                 <h3>{{ hito.titulo }}</h3>
                 <p>{{ hito.descripcion }}</p>
             </div>
